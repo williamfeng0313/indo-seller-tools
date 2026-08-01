@@ -48,6 +48,36 @@ export default function EcommerceToolsPage() {
 
       <section className="max-w-6xl mx-auto mt-16">
         <h2 className="text-3xl font-bold">
+          Advanced Analysis Tools
+        </h2>
+
+        <p className="mt-3 max-w-3xl text-gray-600">
+          Use these tools for deeper pricing, monthly profit, fee, affiliate, advertising, and platform comparison scenarios.
+        </p>
+
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ToolCard
+            title="Marketplace Profit Analyzer"
+            description="Analyze monthly orders, fees, affiliate commission, ads, failed orders, profit, break-even price, and ROAS."
+            href="/tools/marketplace-profit-analyzer"
+          />
+
+          <ToolCard
+            title="Marketplace Selling Price Calculator"
+            description="Calculate the minimum selling price required for a target profit or target margin."
+            href="/tools/marketplace-price-calculator"
+          />
+
+          <ToolCard
+            title="Marketplace Fee Comparison"
+            description="Compare estimated profit across Shopee, TikTok Shop, Tokopedia, and Lazada."
+            href="/tools/marketplace-fee-comparison"
+          />
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto mt-16">
+        <h2 className="text-3xl font-bold">
           TikTok Shop Tools
         </h2>
 
@@ -103,7 +133,7 @@ export default function EcommerceToolsPage() {
           <ToolCard
             title="TikTok Margin Calculator Indonesia"
             description="Calculate TikTok seller margins instantly."
-            href="/tools/tiktok-margin-calculator"
+            href="/tools/tiktok-shop-margin-calculator"
           />
         </div>
       </section>

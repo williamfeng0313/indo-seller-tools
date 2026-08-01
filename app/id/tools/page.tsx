@@ -44,6 +44,36 @@ export default function IndonesianToolsPage() {
 
         <section className="mt-12 grid md:grid-cols-3 gap-6">
           <Link
+            href="/id/tools/analisis-profit-marketplace"
+            className="border rounded-2xl p-6 hover:shadow-md transition"
+          >
+            <h2 className="text-xl font-semibold">
+              Analisis Profit Marketplace
+            </h2>
+
+            <p className="mt-3 text-gray-600 leading-7">
+              Analisis order bulanan, fee, affiliate, iklan, order gagal, profit, harga impas, dan ROAS.
+            </p>
+
+            <p className="mt-5 text-sm font-medium">Buka tool →</p>
+          </Link>
+
+          <Link
+            href="/id/tools/kalkulator-harga-jual-marketplace"
+            className="border rounded-2xl p-6 hover:shadow-md transition"
+          >
+            <h2 className="text-xl font-semibold">
+              Kalkulator Harga Jual Marketplace
+            </h2>
+
+            <p className="mt-3 text-gray-600 leading-7">
+              Hitung harga jual minimal untuk target profit atau target margin setelah semua biaya.
+            </p>
+
+            <p className="mt-5 text-sm font-medium">Buka tool →</p>
+          </Link>
+
+          <Link
             href="/id/tools/kalkulator-biaya-shopee"
             className="border rounded-2xl p-6 hover:shadow-md transition"
           >

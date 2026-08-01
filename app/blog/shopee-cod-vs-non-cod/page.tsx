@@ -146,7 +146,7 @@ export default function Page() {
           </li>
 
           <li>
-            <Link href="/tools/shopee-profit-calculator">
+            <Link href="/tools/shopee-fee-calculator">
               Shopee Profit Calculator
             </Link>
           </li>
