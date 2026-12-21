@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://it.indosellertools.com/sitemap.xml
