@@ -1,0 +1,4 @@
+name,age,ram,performance,incidents,support,warranty,criticality,cost
+Finance-01,6,4,poor,5,unsupported,expired,high,1100
+Ops-02,5,8,slow,3,ending,expired,medium,950
+Sales-03,2,16,good,0,supported,active,low,900
