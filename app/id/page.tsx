@@ -1,3 +1,4 @@
+import DiscountLimit from "../DiscountLimit";
 import Link from "next/link";
 
 export const metadata = {
@@ -67,6 +68,7 @@ export default function IndonesianHomePage() {
             </Link>
           </div>
         </section>
+        <DiscountLimit id />
 
         <section className="mt-10 bg-gray-50 rounded-3xl p-8 md:p-10">
           <h2 className="text-3xl font-bold">

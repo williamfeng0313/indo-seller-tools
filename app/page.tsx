@@ -1,3 +1,4 @@
+import DiscountLimit from "./DiscountLimit";
 import Navbar from "@/components/Navbar";
 
 import ToolCard from "@/components/ToolCard";
@@ -94,6 +95,7 @@ export default function Home() {
 </div>
 
 </section>
+        <DiscountLimit  />
    {/* Tools Section */}
 <section id="tools" className="max-w-6xl mx-auto px-6 py-12">
   <div className="mb-10">
