@@ -1,8 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { entries, groups } from "./resources";
 import s from "./Directory.module.css";
 
+import { HubIcon, ResourceIcon, type IconName } from "./HubIcon";
+const navIcons: IconName[] = ["all","star","shop","price","research","ads","live","ship"];
 const key = "ist.saved.v1";
 export default function Directory({ id = false }: { id?: boolean }) {
   const tr = (en: string, bahasa: string) => id ? bahasa : en;
@@ -16,6 +18,17 @@ export default function Directory({ id = false }: { id?: boolean }) {
       if (Array.isArray(list)) setSaved(entries.filter(e => list.includes(e.url)).map(e => e.url));
     } catch { setTemporary(true); }
   }, []);
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    function focusSearch(e: KeyboardEvent) {
+      if (e.key !== "/" || e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented || e.isComposing) return;
+      if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.closest("input,textarea,select"))) return;
+      e.preventDefault();
+      search.current?.focus();
+    }
+    window.addEventListener("keydown",focusSearch);
+    return () => window.removeEventListener("keydown",focusSearch);
+  }, []);
   function toggle(url: string) {
     const next = saved.includes(url) ? saved.filter(v => v !== url) : [...saved,url];
     setSaved(next);
@@ -27,35 +40,38 @@ export default function Directory({ id = false }: { id?: boolean }) {
     const keywords = [e.en,e.id,e.url,e.local,e.tags,...groups[e.g],e.url.startsWith("/") ? "calculator kalkulator tools" : ""].join(" ").toLowerCase();
     return query.trim().toLowerCase().split(/\s+/).every(q => keywords.includes(q));
   });
-  return <div className={s.hub} id="tools">
+  return <div className={s.hub} lang={id?"id":"en"} id="tools">
     <div className={s.inner}>
       <nav className={s.nav} aria-label={tr("Main","Utama")}>
         <a href={id?"/id":"/"} className={s.brand}><b>IS</b>Indo Seller Tools</a>
         <a href="#discount-limit">{tr("Discount planner","Batas diskon")}</a>
-        <a href="/blog">{tr("Guides","Panduan")}</a>
-        <a href={id?"/":"/id"} lang={id?"en":"id"}>{tr("Bahasa Indonesia","English")} ⇄</a>
+        <a href="/blog">{tr("Seller guides","Panduan (EN)")}</a>
+        <a href={id?"/":"/id"} lang={id?"en":"id"}><HubIcon name="globe" size={16}/>{tr("Bahasa Indonesia","English")}</a>
       </nav>
       <header className={s.hero}>
-        <div><small>INDONESIA &nbsp; / &nbsp; SELLER HUB</small>
-        <h1>{tr("Seller tools & marketplace links","Tools & tautan seller Indonesia")}</h1>
-        <p>{tr("Manage your store, price products and plan your next campaign.","Kelola toko, tentukan harga jual, dan rencanakan promo.")}</p></div>
+        <div><small>SELLER HUB &nbsp; / &nbsp; ID</small>
+        <h1>{tr("Seller tools & shortcuts","Tools & tautan seller Indonesia")}</h1>
+        <p>{tr("35 resources across 6 categories","35 pilihan dalam 6 kategori")}</p></div>
         <label className={s.search}>
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label={tr("Search tools and sites","Cari tools dan situs")} placeholder={tr("Search Shopee, fees, shipping…","Cari Shopee, biaya, ongkir…")} />
-        </label>
+          <input ref={search} aria-keyshortcuts="/" type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label={tr("Search tools and sites","Cari tools dan situs")} placeholder={tr("Search Shopee, fees, shipping…","Cari Shopee, biaya, ongkir…")} />
+        {!query && <kbd aria-hidden="true">/</kbd>}</label>
       </header>
       <div className={s.panel}>
         <aside>
-          {[[tr("All resources","Semua"),-1],[tr("★ Saved","★ Favorit"),-2],...groups.map((g,i)=>[g[Number(id)],i])].map(([label,n])=>
-            <button key={n} type="button" aria-pressed={category===n} onClick={()=>setCategory(Number(n))}>{label}<span>{n===-1?entries.length:n===-2?saved.length:entries.filter(e=>e.g===n).length}</span></button>)}
+          {[[tr("All resources","Semua"),-1],[tr("Saved","Favorit"),-2],...groups.map((g,i)=>[g[Number(id)],i])].map(([label,n],i)=>
+            <button key={n} type="button" aria-pressed={category===n} onClick={()=>setCategory(Number(n))}><HubIcon name={navIcons[i]}/>{label}<span>{n===-1?entries.length:n===-2?saved.length:entries.filter(e=>e.g===n).length}</span></button>)}
         </aside>
         <div className={s.list}>
-          <div className={s.status}><span aria-live="polite">{results.length} {tr("resources","hasil")}</span>
-          <span>{temporary?tr("Saved for this session","Favorit sementara"):tr("★ Saved on this browser","★ Disimpan di browser ini")}</span></div>
+          <div aria-live="polite" className={query||category!==-1||temporary?s.status:"sr-only"}>
+            <span>{results.length} {tr("resources","hasil")}</span>
+            {temporary && <span>{tr("Saved for this session","Favorit sementara")}</span>}
+            {(query||category!==-1)&&<button onClick={()=>{setQuery("");setCategory(-1)}}>{tr("Reset filters","Atur ulang")}</button>}
+          </div>
           {groups.map((group,i)=>{
             const items=results.filter(e=>e.g===i);
             if (!items.length) return null;
-            return <section key={i}><h2>{group[Number(id)]}</h2><div className={s.grid}>
+            return <section key={i}><div className={s.heading}><h2>{group[Number(id)]}</h2>{i===0&&<span><HubIcon name="external" size={15}/>{tr("Opens in a new tab","Buka di tab baru")}</span>}</div><div className={s.grid}>
               {items.map(e=>{
                 const url=id && e.local?e.local:e.url;
                 const external=url.startsWith("https://");
@@ -63,10 +79,10 @@ export default function Directory({ id = false }: { id?: boolean }) {
                 const active=saved.includes(e.url);
                 return <article key={e.url}>
                   <a href={url} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined}>
-                    <strong>{label} {external?"↗":"→"}</strong>
-                    <span>{external?new URL(url).hostname.replace(/^www\./,""):e.url.includes("generator")?tr("Generator","Generator"):tr("Calculator","Kalkulator")}{id&&!external&&!e.local?" · EN":""}</span>
+                    <ResourceIcon name={e.en}/><strong>{label}</strong>
+                    <span>{external?new URL(url).hostname.replace(/^www\./,""):e.url.includes("generator")?"Generator":tr("Calculator","Kalkulator")}{id&&!external&&!e.local?" · EN":""}{external&&<HubIcon name="external" size={14}/>}</span>
                   </a>
-                  <button type="button" aria-label={tr("Save ","Simpan ")+label} aria-pressed={active} onClick={()=>toggle(e.url)}>{active?"★":"☆"}</button>
+                  <button type="button" aria-label={tr("Save ","Simpan ")+label} aria-pressed={active} onClick={()=>toggle(e.url)}><HubIcon name="star" size={20}/></button>
                 </article>
               })}
             </div></section>
