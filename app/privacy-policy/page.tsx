@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
         <h2 className="mt-10 text-2xl font-bold">Information We Collect</h2>
 
         <p className="mt-4 text-gray-700 leading-8">
-          We may collect basic analytics data such as page views, referrers,
+          With your permission, Google Analytics uses cookies to measure visits. You can change your choice using Analytics settings at the bottom of the page. Data may include page views, referrers,
           device type, browser type, and general usage information. We do not
           require users to create an account to use our tools.
         </p>

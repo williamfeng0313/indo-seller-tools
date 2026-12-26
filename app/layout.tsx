@@ -42,6 +42,7 @@ export default function RootLayout({
         />
 
         {children}
+        <Script src="/site-analytics.js" strategy="afterInteractive" />
 
       </body>
     </html>
