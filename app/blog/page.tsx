@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog",
+  },
   title: "Ecommerce Blog | Indo Seller Tools",
   description:
     "Guides, tutorials and ecommerce strategies for Shopee, TikTok Shop, Tokopedia and Lazada sellers in Indonesia.",

@@ -1,6 +1,14 @@
 
 import ToolCard from "@/components/ToolCard";
 
+export const metadata = {
+  title: "Marketplace Calculators for Indonesian Sellers",
+  description: "Choose a calculator for Shopee fees, TikTok profit, shipping costs and marketplace commissions.",
+  alternates: {
+    canonical: "https://indosellertools.com/categories/calculators",
+  },
+};
+
 export default function CalculatorsPage() {
   return (
     <main className="min-h-screen bg-white text-black px-6 py-16">

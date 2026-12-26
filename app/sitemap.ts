@@ -1,200 +1,67 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://indosellertools.com";
+// Public pages only. Do not mark unchanged content as modified at build time.
+const paths = [
+  "/",
+  "/about",
+  "/blog",
+  "/blog/how-much-does-tiktok-shop-charge-sellers",
+  "/blog/how-much-profit-should-shopee-sellers-make",
+  "/blog/how-to-calculate-shopee-roi",
+  "/blog/how-to-calculate-tiktok-shop-profit",
+  "/blog/how-to-price-products-on-shopee",
+  "/blog/shopee-cod-vs-non-cod",
+  "/blog/shopee-live-vs-tiktok-live",
+  "/blog/shopee-vs-tiktok-shop",
+  "/blog/tiktok-affiliate-commission-explained",
+  "/blog/why-tiktok-sellers-lose-money",
+  "/categories/calculators",
+  "/categories/ecommerce-tools",
+  "/contact",
+  "/id",
+  "/id/blog/biaya-tiktok-shop-seller",
+  "/id/tools",
+  "/id/tools/analisis-profit-marketplace",
+  "/id/tools/generator-judul-produk",
+  "/id/tools/kalkulator-biaya-lazada",
+  "/id/tools/kalkulator-biaya-shopee",
+  "/id/tools/kalkulator-harga-jual-marketplace",
+  "/id/tools/kalkulator-komisi-shopee",
+  "/id/tools/kalkulator-komisi-tiktok",
+  "/id/tools/kalkulator-profit-tiktok-shop",
+  "/methodology",
+  "/privacy-policy",
+  "/tools",
+  "/tools/lazada-fee-calculator",
+  "/tools/marketplace-fee-comparison",
+  "/tools/marketplace-price-calculator",
+  "/tools/marketplace-profit-analyzer",
+  "/tools/product-title-generator",
+  "/tools/shopee-ads-roi-calculator",
+  "/tools/shopee-affiliate-calculator",
+  "/tools/shopee-cod-calculator",
+  "/tools/shopee-commission-calculator",
+  "/tools/shopee-discount-calculator",
+  "/tools/shopee-fee-calculator",
+  "/tools/shopee-free-shipping-calculator",
+  "/tools/shopee-live-margin-calculator",
+  "/tools/shopee-live-profit-calculator",
+  "/tools/shopee-live-roi-calculator",
+  "/tools/shopee-roi-calculator",
+  "/tools/tiktok-affiliate-calculator",
+  "/tools/tiktok-commission-calculator",
+  "/tools/tiktok-live-margin-calculator",
+  "/tools/tiktok-live-profit-calculator",
+  "/tools/tiktok-live-roi-calculator",
+  "/tools/tiktok-profit-calculator",
+  "/tools/tiktok-shop-fee-calculator",
+  "/tools/tiktok-shop-margin-calculator",
+  "/tools/tiktok-shop-profit-calculator",
+  "/tools/tokopedia-fee-calculator",
+  "/tools/whatsapp-reply-generator"
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/id`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-    {
-      url: `${baseUrl}/id/tools`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    
-    {
-      url: `${baseUrl}/id/tools/kalkulator-komisi-tiktok`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-
-    {
-      url: `${baseUrl}/id/blog/biaya-tiktok-shop-seller`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-
-
-    
-    {
-      url: `${baseUrl}/id/tools/generator-judul-produk`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-    {
-      url: `${baseUrl}/id/tools/kalkulator-komisi-shopee`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    
-    {
-      url: `${baseUrl}/id/tools/kalkulator-biaya-lazada`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-
-    {
-      url: `${baseUrl}/id/tools/kalkulator-profit-tiktok-shop`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/categories/calculators`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/tools/shopee-fee-calculator`,
-      lastModified: new Date(),
-    },
-    
-    {
-      url: `${baseUrl}/id/tools/kalkulator-biaya-shopee`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-    {
-      url: `${baseUrl}/tools/shopee-roi-calculator`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/tools/tiktok-profit-calculator`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/tools/tiktok-shop-profit-calculator`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/blog/how-much-profit-should-shopee-sellers-make`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/blog/how-to-calculate-shopee-roi`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/blog/how-much-does-tiktok-shop-charge-sellers`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${baseUrl}/blog/shopee-vs-tiktok-shop`,
-      lastModified: new Date(),
-    },
-
-    {
-      url: `${baseUrl}/tools`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${baseUrl}/tools/marketplace-profit-analyzer`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-    {
-      url: `${baseUrl}/tools/marketplace-price-calculator`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-    {
-      url: `${baseUrl}/tools/marketplace-fee-comparison`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${baseUrl}/id/tools/analisis-profit-marketplace`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-    {
-      url: `${baseUrl}/id/tools/kalkulator-harga-jual-marketplace`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-
-    {
-      url: `${baseUrl}/methodology`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-  ];
+  return paths.map((path) => ({ url: "https://indosellertools.com" + path }));
 }
-
 export const dynamic = "force-static";

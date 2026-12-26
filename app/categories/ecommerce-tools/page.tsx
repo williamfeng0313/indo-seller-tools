@@ -7,6 +7,7 @@ export const metadata = {
     "Browse all free ecommerce seller tools for Shopee, TikTok Shop, Tokopedia, and Lazada sellers. Calculate fees, profit, ROI, commission, margin, and product titles.",
   alternates: {
     canonical: "https://indosellertools.com/categories/ecommerce-tools",
+    languages: { en: "https://indosellertools.com/categories/ecommerce-tools", id: "https://indosellertools.com/id/tools" },
   },
 };
 
@@ -122,6 +123,12 @@ export default function EcommerceToolsPage() {
             title="TikTok Live Profit Calculator Indonesia"
             description="Free TikTok Live profit calculator for Indonesian sellers."
             href="/tools/tiktok-live-profit-calculator"
+          />
+
+          <ToolCard
+            title="TikTok Live Margin Calculator"
+            description="Estimate the margin after product, shipping, host and platform costs."
+            href="/tools/tiktok-live-margin-calculator"
           />
 
           <ToolCard

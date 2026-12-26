@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/how-to-calculate-shopee-roi",
+  },
   title: "How to Calculate Shopee ROI",
   description:
     "Learn how to calculate Shopee ROI and improve ecommerce profitability.",

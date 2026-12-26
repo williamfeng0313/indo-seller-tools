@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/tiktok-affiliate-commission-explained",
+  },
   title: "TikTok Affiliate Commission Explained",
   description:
     "Understand how TikTok affiliate commissions work and how they impact ecommerce profitability.",

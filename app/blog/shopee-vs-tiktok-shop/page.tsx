@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/shopee-vs-tiktok-shop",
+  },
   title: "Shopee vs TikTok Shop: Which Is Better for Sellers?",
   description:
     "Compare Shopee and TikTok Shop for Indonesian ecommerce sellers.",

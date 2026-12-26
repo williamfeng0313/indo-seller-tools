@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/how-to-calculate-tiktok-shop-profit",
+  },
   title: "How To Calculate TikTok Shop Profit",
   description:
     "Learn how to calculate TikTok Shop profit after fees, affiliate commissions, shipping and advertising costs.",

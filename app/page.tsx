@@ -23,6 +23,10 @@ export default function Home() {
     
 
     <main className="min-h-screen bg-white text-black">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "WebSite",
+        name: "Indo Seller Tools", url: "https://indosellertools.com/", inLanguage: ["en", "id"]
+      }) }} />
     <Navbar />
       
      

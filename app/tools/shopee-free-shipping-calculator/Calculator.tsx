@@ -6,23 +6,19 @@ import ToolHero from "@/components/ToolHero";
 import Link from "next/link";
 import { useState } from "react";
 
-export default function ShopeeROICalculator() {
+export default function Calculator() {
 const [price, setPrice] = useState(0);
 const [productCost, setProductCost] = useState(0);
 const [shippingCost, setShippingCost] = useState(0);
 const [packagingCost, setPackagingCost] = useState(0);
 const [liveHostCost, setLiveHostCost] = useState(0);
-const [discount, setDiscount] = useState(0);
 const [freeShipping, setFreeShipping] = useState(0);
-
-
-const discountedPrice =
-  price - (price * discount) / 100;
 
 const totalCost =
   productCost +
   shippingCost +
   packagingCost +
+  liveHostCost +
   freeShipping;
   
 
@@ -31,8 +27,8 @@ const profit = price - totalCost;
 
 
 const margin =
-  discountedPrice > 0
-    ? ((profit / discountedPrice) * 100).toFixed(1)
+  price > 0
+    ? ((profit / price) * 100).toFixed(1)
     : 0;
 
 
@@ -96,7 +92,7 @@ const margin =
 
   <div>
     <label className="block mb-2 font-medium">
-      Shipping Cost
+      Base shipping cost paid by seller
     </label>
 
     <input
@@ -120,7 +116,7 @@ const margin =
   
   <div>
   <label className="block mb-2 font-medium">
-    Live Host Cost
+    Live host cost per order (Rp)
   </label>
 
   <input
@@ -132,7 +128,7 @@ const margin =
   
   <div>
     <label className="block mb-2 font-medium">
-    Free Shipping Subsidy
+    Extra shipping paid by seller (exclude costs above)
     </label>
 
     <input
@@ -156,7 +152,7 @@ const margin =
 
            <div>
              <p className="text-gray-400">
-              Discounted Price
+              Selling Price
              </p>
 
              <h3 className="
@@ -164,7 +160,7 @@ const margin =
               md:text-4xl
               font-bold
               ">
-              Rp {discountedPrice}
+              Rp {price}
              </h3>
             </div>
             

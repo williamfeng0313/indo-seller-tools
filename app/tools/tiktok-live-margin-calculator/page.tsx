@@ -1,9 +1,12 @@
 import Calculator from "./Calculator";
 
 export const metadata = {
-  title: "Tiktok Live Margin Calculator Indonesia",
+  alternates: {
+    canonical: "https://indosellertools.com/tools/tiktok-live-margin-calculator",
+  },
+  title: "TikTok Live Margin Calculator Indonesia",
   description:
-    "Calculate Tiktok Live profit margins, livestream costs and seller profitability instantly.",
+    "Calculate TikTok Live profit margins, livestream costs and seller profitability instantly.",
 };
 
 export default function Page() {

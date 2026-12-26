@@ -6,11 +6,12 @@ import ToolHero from "@/components/ToolHero";
 import Link from "next/link";
 import { useState } from "react";
 
-export default function ShopeeROICalculator() {
+export default function Calculator() {
 const [price, setPrice] = useState(0);
 const [productCost, setProductCost] = useState(0);
 const [shippingCost, setShippingCost] = useState(0);
 const [packagingCost, setPackagingCost] = useState(0);
+const [liveHostCost, setLiveHostCost] = useState(0);
 const [feePercent, setFeePercent] = useState(0);
 
 const platformFee = (price * feePercent) / 100;
@@ -19,6 +20,7 @@ const totalCost =
   productCost +
   shippingCost +
   packagingCost +
+  liveHostCost +
   platformFee;
 
 const profit = price - totalCost;
@@ -47,8 +49,8 @@ const margin =
       {/* Hero */}
       
       <ToolHero
-        title="Shopee ROI Calculator"
-        description="Calculate Shopee ROI and profitability instantly."
+        title="Shopee Live ROI Calculator"
+        description="Include the host cost per order when calculating Shopee Live profit and return on costs."
       />
 
 
@@ -114,6 +116,11 @@ const margin =
       onChange={(e) => setPackagingCost(Number(e.target.value))}
     />
   </div>
+
+    <label className="block font-medium">Live host cost per order (Rp)
+      <input type="number" min="0" className="mt-2 w-full border rounded-xl px-4 py-3"
+        onChange={(e) => setLiveHostCost(Number(e.target.value))} />
+    </label>
 
   <div>
     <label className="block mb-2 font-medium">

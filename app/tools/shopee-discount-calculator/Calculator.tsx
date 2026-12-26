@@ -6,7 +6,7 @@ import ToolHero from "@/components/ToolHero";
 import Link from "next/link";
 import { useState } from "react";
 
-export default function ShopeeROICalculator() {
+export default function Calculator() {
 const [price, setPrice] = useState(0);
 const [productCost, setProductCost] = useState(0);
 const [shippingCost, setShippingCost] = useState(0);
@@ -20,8 +20,8 @@ const discountedPrice =
 const totalCost =
   productCost +
   shippingCost +
-  packagingCost
-  
+  packagingCost +
+  liveHostCost;
 
 const profit = discountedPrice - totalCost;
 
@@ -47,8 +47,8 @@ const margin =
       {/* Hero */}
       
       <ToolHero
-        title="Shopee Live Margin Calculator"
-        description="Calculate Shopee Live profit margins instantly."
+        title="Shopee Discount Calculator"
+        description="Estimate the final price and profit after a seller-funded discount and the costs you enter."
       />
 
 
@@ -117,7 +117,7 @@ const margin =
   
   <div>
   <label className="block mb-2 font-medium">
-    Live Host Cost
+    Live host cost per order (Rp)
   </label>
 
   <input

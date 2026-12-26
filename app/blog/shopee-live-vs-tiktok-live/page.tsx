@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/shopee-live-vs-tiktok-live",
+  },
   title: "Shopee Live vs TikTok Live",
   description:
     "Compare Shopee Live and TikTok Live to understand traffic, conversion rates and profitability.",

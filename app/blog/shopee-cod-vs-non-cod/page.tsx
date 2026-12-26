@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/shopee-cod-vs-non-cod",
+  },
   title: "Shopee COD vs Non-COD: Which Is Better for Sellers?",
   description:
     "Compare Shopee COD and non-COD orders. Learn the impact on profit margins, return rates and cash flow for Indonesian sellers.",

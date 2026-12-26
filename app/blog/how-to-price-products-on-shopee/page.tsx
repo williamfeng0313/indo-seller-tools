@@ -1,9 +1,12 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/how-to-price-products-on-shopee",
+  },
   title: "How to Price Products on Shopee",
   description:
-    "Learn how to calculate Shopee ROI and improve ecommerce profitability.",
+    "Set a Shopee selling price using product costs, marketplace fees and your profit target. Follow a worked example in Indonesian rupiah.",
 };
 
 export default function Page() {

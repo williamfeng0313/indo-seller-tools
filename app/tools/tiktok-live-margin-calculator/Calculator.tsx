@@ -6,7 +6,7 @@ import ToolHero from "@/components/ToolHero";
 import Link from "next/link";
 import { useState } from "react";
 
-export default function ShopeeROICalculator() {
+export default function Calculator() {
 const [price, setPrice] = useState(0);
 const [productCost, setProductCost] = useState(0);
 const [shippingCost, setShippingCost] = useState(0);
@@ -45,8 +45,8 @@ const margin =
       {/* Hero */}
       
       <ToolHero
-        title="Shopee Live Margin Calculator"
-        description="Calculate Shopee Live profit margins instantly."
+        title="TikTok Live Margin Calculator"
+        description="Calculate TikTok Live profit margins instantly."
       />
 
 
@@ -115,7 +115,7 @@ const margin =
   
   <div>
   <label className="block mb-2 font-medium">
-    Live Host Cost
+    Live host cost per order (Rp)
   </label>
 
   <input
@@ -127,7 +127,7 @@ const margin =
   
   <div>
     <label className="block mb-2 font-medium">
-      Shopee Fee %
+      TikTok Fee %
     </label>
 
     <input
@@ -191,12 +191,12 @@ const margin =
       <section className="max-w-4xl mx-auto mt-24">
 
         <h2 className="text-3xl font-bold">
-        How Shopee Live Margins Work
+        How TikTok Live Margins Work
         </h2>
 
         <p className="mt-6 text-gray-700 leading-8">
         
-        Shopee Live sellers in Indonesia need to monitor profit margins carefully during livestream campaigns.
+        TikTok Live sellers in Indonesia need to monitor profit margins carefully during livestream campaigns.
 
         High sales volume does not always mean high profitability because livestream discounts, 
         affiliate commissions and operational costs can reduce margins significantly.
@@ -216,21 +216,21 @@ const margin =
 
           <div>
             <h3 className="text-xl font-semibold">
-            What is a good Shopee Live profit margin?
+            What is a good TikTok Live profit margin?
             </h3>
 
             <p className="mt-2 text-gray-600">
-            Many profitable Shopee Live sellers target margins above 20% after livestream and affiliate costs.
+            Compare your margin with your target after allocating the host fee across orders and including the platform fee.
             </p>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold">
-            Why do Shopee Live margins decrease?
+            Why do TikTok Live margins decrease?
             </h3>
 
             <p className="mt-2 text-gray-600">
-            Heavy discounts, creator commissions and shipping subsidies can reduce Shopee Live profit margins significantly.
+            Heavy discounts, creator commissions and shipping subsidies can reduce TikTok Live profit margins significantly.
             </p>
           </div>
 

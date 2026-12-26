@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/why-tiktok-sellers-lose-money",
+  },
   title: "Why TikTok Shop Sellers Lose Money in Indonesia",
   description:
     "Learn the most common reasons TikTok Shop sellers lose money and how to improve profitability.",

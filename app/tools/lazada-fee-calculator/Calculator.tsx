@@ -16,8 +16,7 @@ const [feePercent, setFeePercent] = useState(0);
 const lazadaFee = (price * feePercent) / 100;
 
 const totalCost =
-  packagingCost + shippingCost + packagingCost + 
-  lazadaFee;
+  productCost + shippingCost + packagingCost + lazadaFee;
 
 const profit = price - totalCost;
 

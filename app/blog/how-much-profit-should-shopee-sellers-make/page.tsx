@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://indosellertools.com/blog/how-much-profit-should-shopee-sellers-make",
+  },
   title: "How Much Profit Should Shopee Sellers Make in Indonesia?",
   description:
     "Learn what profit margin Shopee sellers should target in Indonesia and how to calculate real ecommerce profitability.",

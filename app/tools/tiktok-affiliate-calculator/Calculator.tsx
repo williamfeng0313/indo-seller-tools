@@ -10,7 +10,6 @@ export default function Calculator() {
   const [shipping, setShipping] = useState(0);
   const [creatorCommission, setCreatorCommission] = useState(0);
   const [affiliate, setAffiliate] = useState(0);
-  const [ads, setAds] = useState(0);
 
   const totalCost =
             cost +
@@ -97,13 +96,13 @@ export default function Calculator() {
 
             <div>
               <label className="block mb-2 font-medium">
-               Creator Commission
+                Fixed creator commission (Rp, in addition to Affiliate %)
               </label>
 
               <input
                 type="number"
                 className="w-full border rounded-xl px-4 py-3"
-                onChange={(e) => setAds(Number(e.target.value))}
+                onChange={(e) => setCreatorCommission(Number(e.target.value))}
               />
               
             </div>
