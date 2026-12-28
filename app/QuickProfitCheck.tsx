@@ -1,5 +1,6 @@
 "use client";
 
+import {unitProfit} from "../components/sellerMath";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -48,11 +49,7 @@ export default function QuickProfitCheck() {
 
   const result = useMemo(() => {
     const combinedRate = Math.max(marketplaceFee, 0) + Math.max(affiliateFee, 0);
-    const percentageCost = price * (combinedRate / 100);
-    const totalCost = productCost + otherCost + percentageCost;
-    const profit = price - totalCost;
-    const margin = price > 0 ? (profit / price) * 100 : 0;
-    return { percentageCost, totalCost, profit, margin };
+    return unitProfit(price,productCost+otherCost,combinedRate);
   }, [affiliateFee, marketplaceFee, otherCost, price, productCost]);
 
   return (

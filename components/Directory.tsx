@@ -44,6 +44,7 @@ export default function Directory({ id = false }: { id?: boolean }) {
     <div className={s.inner}>
       <nav className={s.nav} aria-label={tr("Main","Utama")}>
         <a href={id?"/id":"/"} className={s.brand}><b>IS</b>Indo Seller Tools</a>
+        <a style={{color:"#067450",fontWeight:750}} href={id?"/id/tools/ai-seller-advisor":"/tools/ai-seller-advisor"}>AI Seller Advisor</a>
         <a href="#discount-limit">{tr("Discount planner","Batas diskon")}</a>
         <a href="/blog">{tr("Seller guides","Panduan (EN)")}</a>
         <a href={id?"/":"/id"} lang={id?"en":"id"}><HubIcon name="globe" size={16}/>{tr("Bahasa Indonesia","English")}</a>

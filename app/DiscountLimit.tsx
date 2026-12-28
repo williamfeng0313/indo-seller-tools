@@ -1,4 +1,5 @@
 "use client";
+import {floorPrice} from "../components/sellerMath";
 import { useState } from "react";
 
 export default function DiscountLimit({ id = false, guide=false }: { id?: boolean; guide?:boolean }) {
@@ -6,7 +7,7 @@ export default function DiscountLimit({ id = false, guide=false }: { id?: boolea
   const [price,cost,fee,profit] = inputs.map(Number);
   const valid = inputs.every(v => v.trim() && Number.isFinite(+v) && +v >= 0 && +v <= 1e9 && /^\d+(\.\d{1,2})?$/.test(v)) &&
     [price,cost,profit].every(Number.isInteger) && price > 0 && fee < 100;
-  const floor = valid ? Math.ceil((cost + profit) * 10000 / (10000 - Math.round(fee * 100))) : 0;
+  const floor = valid ? floorPrice(cost,profit,fee) : 0;
   const rp = (n:number) => "Rp " + n.toLocaleString("id-ID");
   const fields = id ? ["Harga awal (Rp)","Total biaya per unit (Rp)","Biaya platform (%)","Target laba (Rp)"] :
     ["List price (Rp)","Total unit cost (Rp)","Platform fee (%)","Target profit (Rp)"];

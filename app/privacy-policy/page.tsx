@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
         </h1>
 
         <p className="mt-6 text-gray-600 leading-8">
-          Last updated: July 2026
+          Last updated: December 2026
         </p>
 
         <p className="mt-8 text-gray-700 leading-8">
@@ -32,6 +32,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <h2 className="mt-10 text-2xl font-bold">Information We Collect</h2>
+        <p className="mt-4">AI Seller Advisor calculates locally. When you request an AI tip, Cloudflare Workers AI receives your language, marketplace, product category and a general business scenario. We do not send your entered amounts to the model. Similar scenarios can reuse a cached tip for a day.</p>
 
         <p className="mt-4 text-gray-700 leading-8">
           With your permission, we use Google Analytics and Microsoft Clarity cookies to measure visits. Clarity records interactions such as clicks and scrolling for session replays and heatmaps. We mask page text before recording. You can change your choice using Analytics settings at the bottom of the page. Data may include page views, referrers,
