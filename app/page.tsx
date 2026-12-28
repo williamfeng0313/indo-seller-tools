@@ -3,9 +3,9 @@ import DiscountLimit from "./DiscountLimit";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Indo Seller Tools | Shopee & TikTok Shop Seller Hub",
+  title: "Indo Seller Tools | Shopee & TikTok Shop Calculators",
   description:
-    "Open seller centers and save shortcuts for Indonesian stores. Calculate Shopee fees, TikTok Shop fees, affiliate commission, profit margin, ROI, and generate product titles.",
+    "IndoSellerTools helps Indonesian sellers calculate Shopee and TikTok Shop fees, compare profit margins and plan discounts in rupiah.",
   alternates: {
     canonical: "https://indosellertools.com",
     languages: {
@@ -22,7 +22,7 @@ export default function Home() {
     <main className="min-h-screen bg-white text-black">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "WebSite",
-        name: "Indo Seller Tools", url: "https://indosellertools.com/", inLanguage: ["en", "id"]
+        name: "Indo Seller Tools", alternateName: ["IndoSellerTools", "indosellertools.com"], url: "https://indosellertools.com/", inLanguage: ["en", "id"]
       }) }} />
     <Directory />
     <div className="px-5"><DiscountLimit /></div>
@@ -178,7 +178,7 @@ export default function Home() {
     <footer className="mt-24 border-t">
     <div className="max-w-6xl mx-auto px-6 py-8 text-sm text-gray-500 flex gap-4 flex-wrap justify-between">
     <div>
-      © 2026 Indo Seller Tools
+      © 2026 Indo Seller Tools (IndoSellerTools)
     </div>
 
     <div className="flex gap-4 flex-wrap">

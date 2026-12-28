@@ -3,9 +3,9 @@ import DiscountLimit from "../DiscountLimit";
 
 
 export const metadata = {
-  title: "Tools Seller Indonesia | Kalkulator & Akses Marketplace",
+  title: "Indo Seller Tools | Kalkulator Shopee & TikTok Shop",
   description:
-    "Akses Seller Centre, cek resi dan simpan tools favorit. Hitung biaya Shopee, profit TikTok Shop, margin jualan, dan buat judul produk untuk marketplace.",
+    "IndoSellerTools membantu penjual Indonesia menghitung biaya Shopee dan TikTok Shop, laba per produk, serta batas diskon dalam rupiah.",
   alternates: {
     canonical: "https://indosellertools.com/id",
     languages: {
@@ -21,6 +21,7 @@ export default function IndonesianHomePage() {
       <Directory id />
       <section className="max-w-6xl mx-auto px-5">
         <DiscountLimit id />
+        <p className="mt-4">Jualan di Lazada? <a className="text-emerald-800 underline" href="/id/tools/kalkulator-biaya-lazada">Hitung biaya Lazada dan laba bersih per pesanan</a>.</p>
         <section className="mt-10 bg-gray-50 rounded-3xl p-8 md:p-10">
           <h2 className="text-3xl font-bold">
             Omzet Bukan Profit
@@ -50,7 +51,7 @@ export default function IndonesianHomePage() {
           </p>
 
           <p className="mt-4 text-gray-700 leading-8">
-            Indo Seller Tools dibuat untuk membantu seller Indonesia mengecek
+            Indo Seller Tools (IndoSellerTools) dibuat untuk membantu seller Indonesia mengecek
             angka dasar sebelum listing produk, menjalankan promo, atau
             menaikkan budget iklan.
           </p>

@@ -22,7 +22,7 @@ export default function AboutPage() {
         </h1>
 
         <p className="mt-6 text-gray-700 leading-8">
-          Indo Seller Tools provides free calculators and simple tools for
+          Indo Seller Tools (IndoSellerTools) provides free calculators and simple tools for
           online sellers in Indonesia. The website helps sellers estimate
           marketplace fees, product costs, profit, margin, and product title
           ideas before listing or promoting products.
