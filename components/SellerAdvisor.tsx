@@ -34,7 +34,7 @@ export default function Advisor({id=false}:{id?:boolean}){
      const version=identity.current;
      const {data,status}=await advisorRequest({action:"advice",language:id?"id":"en",platform,category,state:r.state});
      if(version!==identity.current)return;
-     if(data.limit)setUsage({used:data.used,limit:data.limit});
+     if(data.limit)setUsage(prev=>({...prev,used:data.used,limit:data.limit}));
      if(status===429){
        if(n===seq.current)setTip(t("Daily limit reached. Guests can sign in or return at 07:00 WIB.","Kuota habis. Jika masih tamu, masuk atau kembali pukul 07.00 WIB."));
        return;

@@ -1,4 +1,5 @@
 import config from "../../firebase-web.json";
+import {membership} from "../../server/indo-pass.mjs";
 const pending = new Map();
 const initialized = new WeakSet();
 const headers = {
@@ -22,7 +23,7 @@ async function identity(request,env) {
   if(!res.ok)throw Error();
   const user=(await res.json()).users?.[0];
   if(!user?.localId || !user.emailVerified || user.disabled)return false;
-  return {uid:user.localId,pro:(env.PRO_UIDS||"").split(",").includes(user.localId)};
+  return {uid:user.localId,email:user.email,pro:(env.PRO_UIDS||"").split(",").includes(user.localId)};
 }
 
 export async function onRequest({request,env,waitUntil}) {
@@ -31,7 +32,7 @@ export async function onRequest({request,env,waitUntil}) {
   if(request.method!=="POST")return reply({},405);
   if(request.headers.get("content-type")!=="application/json" || Number(request.headers.get("content-length")||Infinity)>512)return reply({},400);
   const data=await request.json().catch(()=>null);
-  if(!data || (data.action!=="status" && (data.action!=="advice" ||
+  if(!data || (data.action!=="status" && data.action!=="checkout" && (data.action!=="advice" ||
     !["en","id"].includes(data.language)||!["Shopee","TikTok Shop","Tokopedia","Lazada"].includes(data.platform)||
     !["beauty","fashion","food","home","electronics","other"].includes(data.category)||
     !["loss","below","floor","ready","lowCapital"].includes(data.state))))return reply({},400);
@@ -42,7 +43,12 @@ export async function onRequest({request,env,waitUntil}) {
     if(!user&&!ip)return reply({},403);
     const db=env.QUOTA;
     const day=new Date().toISOString().slice(0,10);
-    const limit=user?.pro?50:user?10:3;
+    if(data.action==="checkout"){
+      const purchase=await membership(env,user,true);
+      return purchase?reply(purchase):reply({},403);
+    }
+    const pass=await membership(env,user);
+    const limit=(user?.pro || pass?.until>Date.now())?50:user?10:3;
     const sql=(s,...v)=>db.prepare(s).bind(...v);
     if(!initialized.has(db)){
       await db.prepare("CREATE TABLE IF NOT EXISTS daily(day TEXT,actor TEXT,uses INTEGER DEFAULT 0,salt TEXT,PRIMARY KEY(day,actor))").run();
@@ -57,7 +63,7 @@ export async function onRequest({request,env,waitUntil}) {
     const bytes=new TextEncoder().encode(salt+(user?"user:"+user.uid:"ip:"+ip));
     const actor=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))));
     const count=async()=>await sql("SELECT uses FROM daily WHERE day=? AND actor=?",day,actor).first("uses")||0;
-    if(data.action==="status")return reply({limit,used:await count()});
+    if(data.action==="status")return reply({limit,used:await count(),...(pass?{pass}:{})});
     const row=await sql("INSERT INTO daily(day,actor,uses) VALUES(?,?,1) ON CONFLICT(day,actor) DO UPDATE SET uses=uses+1 WHERE uses<? RETURNING uses",day,actor,limit).first();
     if(!row)return reply({limit,used:limit},429);
     try {

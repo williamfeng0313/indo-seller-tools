@@ -2,7 +2,7 @@ import {DatabaseSync} from "node:sqlite";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const source=readFileSync("functions/tools/advisor-insight.js","utf8").replace(/^import config .*$/m,'const config={apiKey:"test"};');
-const {onRequest}=await import("data:text/javascript;base64,"+Buffer.from(source).toString("base64"));
+const {onRequest}=await import("data:text/javascript;base64,"+Buffer.from(source.replace("../../server/indo-pass.mjs",new URL("../server/indo-pass.mjs",import.meta.url).href)).toString("base64"));
 const db=new DatabaseSync(":memory:");
 function prepare(query,...args){
  const stmt=db.prepare(query);
