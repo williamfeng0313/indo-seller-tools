@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 // Public pages only. Do not mark unchanged content as modified at build time.
 const paths = [
   "/",
-  "/zh",
+  "/zh", "/zh/seller-tools", "/zh/shopee-profit", "/zh/tiktok-shop",
   "/about", "/tools/ai-seller-advisor", "/id/tools/ai-seller-advisor",
   "/blog", "/blog/shopee-discount-limit", "/id/blog/batas-diskon-shopee",
   "/blog/how-much-does-tiktok-shop-charge-sellers",

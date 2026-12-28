@@ -1,3 +1,4 @@
+import {Topics} from "./Guide";
 import Estimate from "./Estimate";
 const url="https://indosellertools.com/zh";
 const title="印尼电商卖家服务｜Shopee、TikTok Shop 利润计算与卖家后台 | Indo Seller Tools";
@@ -20,7 +21,7 @@ export default function Chinese(){
     <p className="my-5 max-w-2xl text-emerald-50">在印尼开店，一单到底赚多少？Indo Seller Tools 提供免费的中文利润计算器、平台费用工具和卖家后台入口。无需注册，输入订单金额就能算出最低售价。</p>
     <div className="flex flex-wrap items-center gap-5"><a className="rounded-xl bg-emerald-200 px-5 py-3 font-bold text-emerald-950" href="#profit">测算我的利润 ↓</a><a href="#platforms">平台工具</a><a href="#centers">卖家后台</a></div>
    </header>
-   <Estimate/>
+   <Topics/><Estimate/>
    <article className="mb-8 space-y-3 px-2">
     <h2 className="text-xl font-bold">卖 10 万印尼盾，能赚多少？</h2>
     <p>以一笔 Rp 100.000 的订单为例，进货 Rp 50.000，包装和运费 Rp 5.000，广告 Rp 5.000。假设平台费率为 10%、达人佣金率为 5%，两项合计扣除 Rp 15.000。剩下的利润是 Rp 25.000，销售利润率为 25%。</p>
