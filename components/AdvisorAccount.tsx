@@ -2,6 +2,7 @@
 import {useEffect,useState} from "react";
 import {getApps,initializeApp} from "firebase/app";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,sendEmailVerification,signInWithEmailAndPassword,sendPasswordResetEmail,signOut} from "firebase/auth";
+import BatchProfit from "./BatchProfit";
 import config from "../firebase-web.json";
 
 function auth(){
@@ -68,7 +69,7 @@ export default function Account({id,usage,refresh}:{id:boolean,usage:Usage|null,
  <strong className="break-all">{email||t("Guest","Tamu")} · {usage?Math.max(0,usage.limit-usage.used)+" / "+usage.limit+t(" AI tips left"," saran AI tersisa"):t("Quota not yet available","Kuota belum tersedia")}</strong>
  {email&&<button className="underline" onClick={()=>signOut(auth())}>{t("Sign out","Keluar")}</button>}</div>
  <p className="mt-2 text-slate-600">{t("3 tips per guest IP or 10 per verified account. Resets at 07:00 WIB. Cached tips count. Calculators are unlimited.","3 saran per IP tamu atau 10 per akun terverifikasi. Reset pukul 07.00 WIB. Saran tersimpan tetap dihitung. Kalkulator tanpa batas.")}</p>
- {email&&usage?.pass&&<TopUp key={email} email={email} id={id} pass={usage.pass} refresh={refresh}/>}
+ {email&&usage?.pass&&<TopUp key={email} email={email} id={id} active={usage.limit===50} pass={usage.pass} refresh={refresh}/>}
  {!email&&<details className="mt-3" open><summary className="cursor-pointer font-bold text-emerald-800">{modes.login} / {modes.signup}</summary>
  <div className="my-3 flex flex-wrap gap-3">{Object.entries(modes).map(([k,v])=><button key={k} disabled={busy} aria-pressed={k===mode} className={k===mode?"font-bold underline":"cursor-pointer"} onClick={()=>{setMode(k);setMessage("")}}>{v}</button>)}</div>
  <form method="post" className="flex flex-wrap items-end gap-3" onSubmit={e=>{e.preventDefault();void submit(e.currentTarget)}}>
@@ -79,7 +80,7 @@ export default function Account({id,usage,refresh}:{id:boolean,usage:Usage|null,
  </section>
 }
 
-function TopUp({email,id,pass,refresh}:{email:string,id:boolean,pass:Pass,refresh:()=>void}){
+function TopUp({email,id,pass,refresh,active}:{active:boolean,email:string,id:boolean,pass:Pass,refresh:()=>void}){
  const t=(en:string,indo:string)=>id?indo:en;
  const [stage,setStage]=useState<"ready"|"opening"|"waiting"|"delay"|"error">("ready");
  useEffect(()=>{
@@ -116,7 +117,8 @@ function TopUp({email,id,pass,refresh}:{email:string,id:boolean,pass:Pass,refres
  return <section className="mt-4 rounded-xl bg-emerald-950 p-5 text-white">
    <p className="text-xs font-semibold text-amber-200">{t("PADDLE TEST · No real charge","UJI PADDLE · Tanpa biaya nyata")}</p>
    <h2 className="mt-2 text-xl font-bold">IndoSeller Pro · US$9.99 / {t("30 days","30 hari")}</h2>
-   <p className="mt-1 text-emerald-50">{t("50 AI tips a day. Each purchase adds 30 days to your remaining time. No automatic renewal.","50 saran AI per hari. Setiap pembelian menambah 30 hari ke sisa masa aktif. Tanpa perpanjangan otomatis.")}</p>
+   <p className="mt-1 text-emerald-50">{t("Compare 100 SKUs, spot losses, export CSV reports and get 50 AI tips a day. Each purchase adds 30 days to your remaining time. No automatic renewal.","Bandingkan 100 SKU, temukan kerugian, ekspor laporan CSV dan dapatkan 50 saran AI per hari. Setiap pembelian menambah 30 hari ke sisa masa aktif. Tanpa perpanjangan otomatis.")}</p>
+   {active && pass.until>0&&<BatchProfit id={id}/>}
    {expiry&&<p className="mt-3 font-bold">{t("Test pass ends","Masa uji berakhir")} {expiry} WIB</p>}
    <div className="mt-4 flex flex-wrap items-center gap-4">
     <button className="rounded-lg bg-white px-4 py-3 font-semibold text-emerald-950 disabled:opacity-60" disabled={stage==="opening"||stage==="waiting"||stage==="delay"} onClick={buy}>{stage==="opening"?"…":t("Test a 30-day purchase","Uji pembelian 30 hari")}</button>

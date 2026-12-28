@@ -13,10 +13,15 @@ export default function Directory({ id = false }: { id?: boolean }) {
   const [saved,setSaved] = useState<string[]>([]);
   const [temporary,setTemporary] = useState(false);
   useEffect(() => {
+    function syncSaved(){
     try {
       const list = JSON.parse(localStorage.getItem(key) || "[]");
-      if (Array.isArray(list)) setSaved(entries.filter(e => list.includes(e.url)).map(e => e.url));
+      if (Array.isArray(list)) setSaved(entries.filter(e => list.some(url=>typeof url==="string"&&url.replace(/-live-(roi|margin)-calculator$/,"-live-profit-calculator")===e.url)).map(e => e.url));
     } catch { setTemporary(true); }
+  }
+    const task=window.setTimeout(syncSaved,0);
+    window.addEventListener("storage",syncSaved);
+    return ()=>{window.clearTimeout(task);window.removeEventListener("storage",syncSaved)};
   }, []);
   const search = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -54,7 +59,7 @@ export default function Directory({ id = false }: { id?: boolean }) {
       <header className={s.hero}>
         <div><small>SELLER HUB &nbsp; / &nbsp; ID</small>
         <h1>{tr("Seller tools & shortcuts","Tools & tautan seller Indonesia")}</h1>
-        <p>{tr("35 resources across 6 categories","35 pilihan dalam 6 kategori")}</p></div>
+        <p>{entries.length} {tr("resources across 6 categories","pilihan dalam 6 kategori")}</p></div>
         <label className={s.search}>
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <input ref={search} aria-keyshortcuts="/" type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label={tr("Search tools and sites","Cari tools dan situs")} placeholder={tr("Search Shopee, fees, shipping…","Cari Shopee, biaya, ongkir…")} />
@@ -71,7 +76,8 @@ export default function Directory({ id = false }: { id?: boolean }) {
             {temporary && <span>{tr("Saved for this session","Favorit sementara")}</span>}
             {(query||category!==-1)&&<button onClick={()=>{setQuery("");setCategory(-1)}}>{tr("Reset filters","Atur ulang")}</button>}
           </div>
-          {groups.map((group,i)=>{
+          {[1,3,4,5,2,0].map(i=>{
+            const group=groups[i];
             const items=results.filter(e=>e.g===i);
             if (!items.length) return null;
             return <section key={i}><div className={s.heading}><h2>{group[Number(id)]}</h2>{i===0&&<span><HubIcon name="external" size={15}/>{tr("Opens in a new tab","Buka di tab baru")}</span>}</div><div className={s.grid}>

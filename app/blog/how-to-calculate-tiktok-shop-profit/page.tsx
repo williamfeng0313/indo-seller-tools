@@ -115,7 +115,7 @@ export default function Page() {
           </li>
 
           <li>
-            <Link href="/tools/tiktok-live-roi-calculator">
+            <Link href="/tools/tiktok-live-profit-calculator">
               TikTok Live ROI Calculator
             </Link>
           </li>

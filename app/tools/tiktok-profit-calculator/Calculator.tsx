@@ -232,7 +232,7 @@ export default function Calculator() {
       className="border rounded-2xl p-6 hover:shadow-lg transition"
     >
       <h3 className="text-2xl font-semibold">
-        AI Product Title Generator
+        Product Title Builder
       </h3>
 
       <p className="mt-4 text-gray-600">
@@ -248,4 +248,3 @@ export default function Calculator() {
     </main>
   );
 }
-

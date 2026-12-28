@@ -126,18 +126,6 @@ export default function EcommerceToolsPage() {
           />
 
           <ToolCard
-            title="TikTok Live Margin Calculator"
-            description="Estimate the margin after product, shipping, host and platform costs."
-            href="/tools/tiktok-live-margin-calculator"
-          />
-
-          <ToolCard
-            title="TikTok Live ROI Calculator"
-            description="Calculate TikTok Live ROI and profitability instantly."
-            href="/tools/tiktok-live-roi-calculator"
-          />
-
-          <ToolCard
             title="TikTok Margin Calculator Indonesia"
             description="Calculate TikTok seller margins instantly."
             href="/tools/tiktok-shop-margin-calculator"
@@ -188,21 +176,9 @@ export default function EcommerceToolsPage() {
           />
 
           <ToolCard
-            title="Shopee Live ROI Calculator"
-            description="Calculate Shopee Live ROI fees and seller profit instantly."
-            href="/tools/shopee-live-roi-calculator"
-          />
-
-          <ToolCard
             title="Shopee Live Profit Calculator"
             description="Calculate Shopee Live selling profit and livestream costs."
             href="/tools/shopee-live-profit-calculator"
-          />
-
-          <ToolCard
-            title="Shopee Live Margin Calculator"
-            description="Calculate Shopee Live seller margins instantly."
-            href="/tools/shopee-live-margin-calculator"
           />
 
           <ToolCard
@@ -217,12 +193,7 @@ export default function EcommerceToolsPage() {
             href="/tools/shopee-free-shipping-calculator"
           />
 
-          <ToolCard
-            title="Shopee Title Generator"
-            description="Generate SEO-friendly product titles with AI."
-            href="/tools/product-title-generator"
-          />
-        </div>
+          </div>
       </section>
 
       <section className="max-w-6xl mx-auto mt-20">
@@ -245,13 +216,13 @@ export default function EcommerceToolsPage() {
 
           <ToolCard
             title="WhatsApp Reply Generator"
-            description="Reply to customers using AI-generated responses."
+            description="Edit Indonesian and English templates for shipping, returns and more."
             href="/tools/whatsapp-reply-generator"
           />
 
           <ToolCard
             title="Product Title Generator"
-            description="Generate better product title ideas for Shopee, TikTok Shop, Tokopedia, and Lazada."
+            description="Check product titles for repeated words and missing keywords."
             href="/tools/product-title-generator"
           />
         </div>
