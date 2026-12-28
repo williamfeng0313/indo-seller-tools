@@ -32,6 +32,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <h2 className="mt-10 text-2xl font-bold">Information We Collect</h2>
+        <p className="mt-4">Optional accounts use Google Firebase Authentication for email, password, verification and recovery. Sign-in persists in this browser until you sign out or clear site data. Cloudflare processes your IP for guest limits or a verified account ID for member limits. Daily counters use salted hashes and are cleared on the next active UTC day. Verification emails are required once for membership.</p>
         <p className="mt-4">AI Seller Advisor calculates locally. When you request an AI tip, Cloudflare Workers AI receives your language, marketplace, product category and a general business scenario. We do not send your entered amounts to the model. Similar scenarios can reuse a cached tip for a day.</p>
 
         <p className="mt-4 text-gray-700 leading-8">

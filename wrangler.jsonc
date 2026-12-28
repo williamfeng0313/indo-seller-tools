@@ -2,5 +2,6 @@
   "name": "indo-seller-tools",
   "compatibility_date": "2026-06-01",
   "pages_build_output_dir": "./out",
+  "d1_databases": [{ "binding": "QUOTA", "database_name": "indo-advisor", "database_id": "887f7122-6769-4ce3-9b90-e379eaff1f4f" }],
   "ai": { "binding": "AI" }
 }

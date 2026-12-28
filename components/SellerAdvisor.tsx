@@ -1,5 +1,6 @@
 "use client";
-import {useState,useRef} from "react";
+import Account,{advisorRequest,type Usage} from "./AdvisorAccount";
+import {useState,useRef,useCallback} from "react";
 import {advise} from "./sellerMath";
 
 const initial=["5000000","100000","50000","5000","5000","10","5","25"];
@@ -13,6 +14,15 @@ export default function Advisor({id=false}:{id?:boolean}){
  const [values,setValues]=useState(initial),[platform,setPlatform]=useState(platforms[0]),[category,setCategory]=useState(categories[0]);
  const [tip,setTip]=useState(""),[loading,setLoading]=useState(false);
  const seq=useRef(0);
+ const [usage,setUsage]=useState<Usage|null>(null);
+ const identity=useRef(0);
+ const refresh=useCallback(()=>{
+   const version=++identity.current;
+   seq.current++;setTip("");setLoading(false);setUsage(null);
+   advisorRequest({action:"status"}).then(({data})=>{
+     if(version===identity.current&&data.limit)setUsage(prev=>prev??data);
+   }).catch(()=>{});
+ },[]);
  const r=advise(values);
  const labels=id?["Modal tersedia","Harga jual","Harga pokok produk","Kemasan & biaya tetap","Iklan per pesanan","Biaya platform","Komisi afiliasi","Target margin laba"]:["Available capital","Sale price","Product cost","Packing & fixed costs","Ads per order","Platform fee","Affiliate commission","Target profit margin"];
  function clear(){seq.current++;setTip("");setLoading(false)}
@@ -21,10 +31,15 @@ export default function Advisor({id=false}:{id?:boolean}){
    const n=++seq.current;
    setLoading(true);setTip("");
    try{
-     const query=new URLSearchParams({language:id?"id":"en",platform,category,state:r.state});
-     const res=await fetch("/tools/advisor-insight?"+query,{credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(16000)});
-     const data=await res.json();
-     if(!res.ok||!data.advice)throw Error();
+     const version=identity.current;
+     const {data,status}=await advisorRequest({action:"advice",language:id?"id":"en",platform,category,state:r.state});
+     if(version!==identity.current)return;
+     if(data.limit)setUsage({used:data.used,limit:data.limit});
+     if(status===429){
+       if(n===seq.current)setTip(t("Daily limit reached. Guests can sign in or return at 07:00 WIB.","Kuota habis. Jika masih tamu, masuk atau kembali pukul 07.00 WIB."));
+       return;
+     }
+     if(status!==200||!data.advice)throw Error();
      if(n===seq.current)setTip(data.advice);
    }catch{if(n===seq.current)setTip(t("AI is unavailable. Your calculations and local plan are still available.","AI belum tersedia. Hasil hitung dan rencana dasar tetap bisa digunakan."))}
    finally{if(n===seq.current)setLoading(false)}
@@ -36,6 +51,7 @@ export default function Advisor({id=false}:{id?:boolean}){
  <nav className="flex flex-wrap justify-between gap-3 text-sm font-bold"><a href={id?"/id":"/"}>← Indo Seller Tools</a><a lang="zh-Hans" href="/zh">中文利润计算器</a><a href={id?"/tools/ai-seller-advisor":"/id/tools/ai-seller-advisor"}>{t("Bahasa Indonesia","English")} ↗</a></nav>
  <h1 className="mt-10 text-4xl font-bold tracking-tight sm:text-5xl">AI Seller Advisor</h1>
  <p className="mt-3 mb-7 max-w-2xl text-slate-600">{t("Can this order pay for a promotion? Enter your costs to see what you can spend and still hit your margin.","Masih ada ruang untuk promo? Masukkan biaya untuk melihat batas pengeluaran agar target margin tetap tercapai.")}</p>
+ <Account id={id} usage={usage} refresh={refresh}/>
  <div className="grid items-start gap-5 lg:grid-cols-2">
  <section className="rounded-3xl border border-emerald-950/10 bg-white p-5 sm:p-7">
  <div className="flex items-center justify-between gap-3"><h2 className="text-xl font-bold">{t("One order","Per pesanan")}</h2>
