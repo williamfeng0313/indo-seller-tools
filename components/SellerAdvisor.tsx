@@ -33,7 +33,7 @@ export default function Advisor({id=false}:{id?:boolean}){
  const pct=(v:number)=>v.toLocaleString(id?"id-ID":"en-US",{maximumFractionDigits:2})+"%";
  return <main lang={id?"id":"en"} data-clarity-mask="true" className="min-h-screen bg-[#f2f6f3] text-[#113d32]">
  <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
- <nav className="flex justify-between gap-3 text-sm font-bold"><a href={id?"/id":"/"}>← Indo Seller Tools</a><a href={id?"/tools/ai-seller-advisor":"/id/tools/ai-seller-advisor"}>{t("Bahasa Indonesia","English")} ↗</a></nav>
+ <nav className="flex flex-wrap justify-between gap-3 text-sm font-bold"><a href={id?"/id":"/"}>← Indo Seller Tools</a><a lang="zh-Hans" href="/zh">中文利润计算器</a><a href={id?"/tools/ai-seller-advisor":"/id/tools/ai-seller-advisor"}>{t("Bahasa Indonesia","English")} ↗</a></nav>
  <h1 className="mt-10 text-4xl font-bold tracking-tight sm:text-5xl">AI Seller Advisor</h1>
  <p className="mt-3 mb-7 max-w-2xl text-slate-600">{t("Can this order pay for a promotion? Enter your costs to see what you can spend and still hit your margin.","Masih ada ruang untuk promo? Masukkan biaya untuk melihat batas pengeluaran agar target margin tetap tercapai.")}</p>
  <div className="grid items-start gap-5 lg:grid-cols-2">

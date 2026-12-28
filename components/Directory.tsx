@@ -47,6 +47,7 @@ export default function Directory({ id = false }: { id?: boolean }) {
         <a style={{color:"#067450",fontWeight:750}} href={id?"/id/tools/ai-seller-advisor":"/tools/ai-seller-advisor"}>AI Seller Advisor</a>
         <a href="#discount-limit">{tr("Discount planner","Batas diskon")}</a>
         <a href="/blog">{tr("Seller guides","Panduan (EN)")}</a>
+        <a href="/zh" lang="zh-Hans" title="印尼电商卖家服务">中文</a>
         <a href={id?"/":"/id"} lang={id?"en":"id"}><HubIcon name="globe" size={16}/>{tr("Bahasa Indonesia","English")}</a>
       </nav>
       <header className={s.hero}>
