@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export default function DiscountLimit({ id = false }: { id?: boolean }) {
+export default function DiscountLimit({ id = false, guide=false }: { id?: boolean; guide?:boolean }) {
   const [inputs, setInputs] = useState(["100000","60000","10","12000"]);
   const [price,cost,fee,profit] = inputs.map(Number);
   const valid = inputs.every(v => v.trim() && Number.isFinite(+v) && +v >= 0 && +v <= 1e9 && /^\d+(\.\d{1,2})?$/.test(v)) &&
@@ -24,5 +24,5 @@ export default function DiscountLimit({ id = false }: { id?: boolean }) {
           (id?"Diskon maksimum ":"Maximum discount ")+rp(price-floor)+" · "+Math.floor((price-floor)*100/price)+(id?"% (persen bulat)":"% in whole percentages")}</strong>
           {id?"Harga jual minimum ":"Minimum sale price "}{rp(floor)}</>}
     </div>
-  </section>;
+    {!guide&&<a className="mt-4 inline-block underline" href={id?"/id/blog/batas-diskon-shopee":"/blog/shopee-discount-limit"}>{id?"Contoh diskon dan voucher Shopee":"Shopee discount and voucher examples"} →</a>}</section>;
 }
