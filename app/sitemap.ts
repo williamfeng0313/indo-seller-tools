@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 const paths = [
   "/",
   "/zh", "/zh/seller-tools", "/zh/shopee-profit", "/zh/tiktok-shop",
+  "/pricing", "/terms", "/refund-policy",
   "/about", "/tools/ai-seller-advisor", "/id/tools/ai-seller-advisor", "/id/tools/balasan-whatsapp",
   "/blog", "/blog/shopee-discount-limit", "/id/blog/batas-diskon-shopee",
   "/blog/how-much-does-tiktok-shop-charge-sellers",

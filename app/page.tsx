@@ -175,25 +175,6 @@ export default function Home() {
 
     </section>
 
-    <footer className="mt-24 border-t">
-    <div className="max-w-6xl mx-auto px-6 py-8 text-sm text-gray-500 flex gap-4 flex-wrap justify-between">
-    <div>
-      © 2026 Indo Seller Tools (IndoSellerTools)
-    </div>
-
-    <div className="flex gap-4 flex-wrap">
-      <Link href="/about" className="hover:text-black">
-        About
-      </Link>
-      <Link href="/contact" className="hover:text-black">
-        Contact
-      </Link>
-      <Link href="/privacy-policy" className="hover:text-black">
-        Privacy Policy
-      </Link>
-    </div>
-  </div>
-  </footer>
     </main>
     </>
   );

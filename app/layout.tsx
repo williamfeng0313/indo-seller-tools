@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -42,6 +43,19 @@ export default function RootLayout({
         />
 
         {children}
+        <footer className="mt-auto border-t border-emerald-900/10 bg-white text-sm text-emerald-950">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-6 py-8">
+            <Link className="font-bold" href="/">Indo Seller Tools</Link>
+            <nav aria-label="Pricing and policies" className="flex flex-wrap gap-x-5 gap-y-3 [&_a:hover]:underline">
+              <Link href="/pricing">Pricing</Link>
+              <Link href="/terms">Terms of Service</Link>
+              <Link href="/refund-policy">Refund Policy</Link>
+              <Link href="/privacy-policy">Privacy Policy</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
+            </nav>
+          </div>
+        </footer>
         <Script src="/site-analytics.js" strategy="afterInteractive" />
 
       </body>

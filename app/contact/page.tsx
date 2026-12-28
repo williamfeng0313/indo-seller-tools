@@ -22,16 +22,16 @@ export default function ContactPage() {
         </h1>
 
         <p className="mt-6 text-gray-700 leading-8">
-          Indo Seller Tools is a free website for online sellers who need simple
+          Indo Seller Tools provides free calculators and a Pro preview for online sellers who need simple
           calculators and tools for Shopee, TikTok Shop, Tokopedia, and Lazada.
         </p>
 
         <p className="mt-6 text-gray-700 leading-8">
-          For questions, feedback, or suggestions, please contact:
+          For product support, account access or help with a refund request, email us at the address below.
         </p>
 
         <p className="mt-6 text-xl font-semibold">
-          contact@indosellertools.com
+          <a className="break-all underline" href="mailto:fengwilliam45@gmail.com">fengwilliam45@gmail.com</a>
         </p>
       </section>
     </main>
