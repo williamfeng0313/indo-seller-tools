@@ -17,10 +17,11 @@ export const metadata = {
 
 export default function IndonesianHomePage() {
   return (
-    <main className="min-h-screen bg-white text-black">
+    <main lang="id" className="min-h-screen bg-white text-black">
       <Directory id />
       <section className="max-w-6xl mx-auto px-5">
         <DiscountLimit id />
+        <a className="block my-5 text-emerald-800 underline font-semibold" href="/id/tools/kalkulator-roas-shopee">Hitung ROAS impas Shopee dan batas biaya iklan →</a>
         <p className="mt-4">Jualan di Lazada? <a className="text-emerald-800 underline" href="/id/tools/kalkulator-biaya-lazada">Hitung biaya Lazada dan laba bersih per pesanan</a>.</p>
         <section className="mt-10 bg-gray-50 rounded-3xl p-8 md:p-10">
           <h2 className="text-3xl font-bold">

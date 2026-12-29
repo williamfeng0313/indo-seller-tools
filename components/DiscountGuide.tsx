@@ -23,5 +23,5 @@ export default function Guide({id=false}:{id?:boolean}){
     <h2 className="mt-8 text-xl font-bold">{t("Can I add a store voucher?","Bisa tambah voucher toko?")}</h2>
     <p>{t("After a 15% markdown, the price is Rp 85.000. A seller-funded Rp 5.000 voucher takes it to the Rp 80.000 floor. This example assumes the fee is calculated after both discounts. If your fee uses a different base or a cap, check the final payout separately.","Setelah diskon 15%, harga menjadi Rp 85.000. Voucher toko Rp 5.000 yang ditanggung penjual menurunkan harga ke batas Rp 80.000. Contoh ini menghitung biaya setelah kedua potongan. Jika dasar pengenaan atau batas biaya berbeda, cek kembali dana yang diterima.")}</p>
     <a className="mt-6 inline-block text-emerald-800 underline" href={id?"/id/tools/kalkulator-biaya-shopee":"/tools/shopee-fee-calculator"}>{t("Check Shopee fees","Cek biaya Shopee")} →</a>
-  </main>
+  {id&&<a className="block my-5 text-emerald-800 underline font-semibold" href="/id/tools/kalkulator-roas-shopee">Hitung ROAS impas Shopee dan batas biaya iklan →</a>}</main>
 }

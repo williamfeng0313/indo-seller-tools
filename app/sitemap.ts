@@ -23,6 +23,7 @@ const paths = [
   "/id",
   "/id/blog/biaya-tiktok-shop-seller",
   "/id/tools",
+          "/id/tools/kalkulator-roas-shopee",
   "/id/tools/analisis-profit-marketplace",
   "/id/tools/generator-judul-produk",
   "/id/tools/kalkulator-biaya-lazada",

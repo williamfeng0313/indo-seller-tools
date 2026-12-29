@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function IndonesianToolsPage() {
   return (
-    <main className="min-h-screen bg-white text-black px-6 py-16">
+    <main lang="id" className="min-h-screen bg-white text-black px-6 py-16">
       <section className="max-w-5xl mx-auto">
         <div className="mb-10 flex justify-between items-center">
           <Link href="/id" className="text-sm text-gray-500 hover:text-black">
@@ -34,6 +34,7 @@ export default function IndonesianToolsPage() {
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
             Tools untuk Seller Online Indonesia
           </h1>
+        <a className="block my-5 text-emerald-800 underline font-semibold" href="/id/tools/kalkulator-roas-shopee">Hitung ROAS impas Shopee dan batas biaya iklan →</a>
 
           <p className="mt-6 text-lg text-gray-600 max-w-3xl mx-auto leading-8">
             Gunakan tools gratis untuk menghitung biaya marketplace, profit,
