@@ -26,7 +26,7 @@ export default function Calculator() {
   return (
     <CalculatorLayout
       title="TikTok Shop Fee Calculator"
-      description="Calculate TikTok Shop seller fees and net profit instantly."
+      description="Enter the fee rate from your statement. For example, 5% of Rp150,000 is Rp7,500. The example rate is illustrative."
     >
       <section className="max-w-4xl mx-auto mt-16 grid md:grid-cols-2 gap-10">
         <div className="border rounded-2xl p-8">
@@ -78,6 +78,7 @@ export default function Calculator() {
           },
         ]}
       />
+    <p className="max-w-4xl mx-auto my-8">This estimate excludes ads and affiliate commissions. <a className="underline" href="/blog/how-much-does-tiktok-shop-charge-sellers">See a full TikTok Shop seller fee breakdown with both costs.</a></p>
     </CalculatorLayout>
   );
 }

@@ -25,7 +25,7 @@ export default function Calculator() {
 
   return (
     <CalculatorLayout
-      title="Kalkulator Biaya Admin Shopee"
+      title="Kalkulator Shopee Seller: Biaya Admin dan Laba"
       description="Hitung biaya admin Shopee, fee marketplace, modal produk, ongkir, biaya packing, profit bersih, dan margin jualan sebelum menentukan harga jual."
     >
       <section className="max-w-4xl mx-auto mt-16 grid md:grid-cols-2 gap-10">
@@ -177,6 +177,7 @@ export default function Calculator() {
           },
         ]}
       />
+    <p lang="id" className="max-w-4xl mx-auto my-8">Sudah tahu laba per pesanan? <a className="underline" href="/id/tools/kalkulator-roas-shopee">Hitung batas biaya iklan Shopee agar tetap untung.</a></p>
     </CalculatorLayout>
   );
 }

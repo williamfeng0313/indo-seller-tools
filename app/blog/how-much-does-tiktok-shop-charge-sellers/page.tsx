@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "How Much Does TikTok Shop Take from Sellers? Fees & Profit Guide",
+  title: "TikTok Shop Seller Fees in Indonesia: Rp150,000 Order Example",
   description:
-    "Learn how much TikTok Shop may take from sellers through platform fees, affiliate commission, ads, discounts, shipping subsidies, and other selling costs.",
+    "Follow a Rp150,000 sale from platform fee and affiliate commission to Rp45,000 profit. Use your own fee rate in the free calculator.",
   alternates: {
     canonical:
       "https://indosellertools.com/blog/how-much-does-tiktok-shop-charge-sellers",
@@ -27,33 +27,23 @@ export default function Page() {
           </p>
 
           <h1 className="mt-4 text-4xl md:text-6xl font-bold leading-tight">
-            How Much Does TikTok Shop Take from Sellers?
+            TikTok Shop seller fees in Indonesia: what do you keep?
           </h1>
 
           <p className="mt-6 text-lg text-gray-600 leading-8">
-            TikTok Shop seller costs can include platform fees, affiliate
-            commission, advertising costs, shipping subsidies, discounts,
-            vouchers, packaging, and other operational costs. Sellers should
-            calculate all of them before setting product prices or scaling
-            campaigns.
+            On a Rp150,000 order, an illustrative 5% platform fee costs Rp7,500. An optional 10% affiliate commission costs another Rp15,000. That leaves Rp127,500 before product cost, shipping, packaging and ads.
           </p>
         </header>
 
         <section className="mt-12 rounded-3xl bg-gray-50 p-8">
-          <h2 className="text-2xl font-bold">Quick Answer</h2>
-
+          <h2 className="text-2xl font-bold">How much does TikTok Shop take per sale?</h2>
           <p className="mt-5 text-gray-700 leading-8">
-            TikTok Shop may take a portion of seller revenue through platform
-            fees, affiliate commission, campaign costs, ads, and promotion
-            discounts. The exact amount can vary by country, product category,
-            campaign setup, and seller strategy.
+            Use the fee amount and eligible order value on your settlement statement. Divide the fee by that value and multiply by 100 to check the effective rate. In this example, Rp7,500 ÷ Rp150,000 × 100 = 5%. The 5% and 10% figures are assumptions, not published rates.
           </p>
-
           <p className="mt-5 text-gray-700 leading-8">
-            For many sellers, the biggest issue is not one single fee. The real
-            problem is the combined cost of platform fees, affiliate commission,
-            ads, shipping subsidies, vouchers, and discounts.
+            With Rp82,500 in other costs, the affiliate sale earns Rp45,000. A direct sale with the same costs and no affiliate commission earns Rp60,000. Check the actual fee base for each deduction before comparing orders.
           </p>
+          <Link className="mt-5 inline-block underline font-semibold" href="/tools/tiktok-shop-fee-calculator">Calculate your platform fee in rupiah →</Link>
 
           <div className="mt-8 grid md:grid-cols-2 gap-4">
             <Link
