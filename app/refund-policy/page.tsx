@@ -20,7 +20,7 @@ export default function Refunds(){
       <p>Paddle reviews refund requests and processes approved refunds. A request does not guarantee approval. The time it takes for funds to appear depends on the payment provider. After a full refund, the 30 days associated with that order are removed and the remaining access period is recalculated.</p>
       <p>Passes do not renew automatically. If you simply want to stop, let the pass expire. No further payment will be taken.</p>
       <h2>Test transactions and statutory rights</h2>
-      <p>Public sales have not opened. Test transactions do not move money and have no payment to refund. This policy applies to real purchases once available. It does not limit any mandatory consumer rights, including applicable withdrawal rights.</p>
+      <p>Test transactions do not move money and have no payment to refund. This policy applies to real purchases. It does not limit any mandatory consumer rights, including applicable withdrawal rights.</p>
       <p><Link href="/pricing">View pricing</Link> · <Link href="/terms">Terms of service</Link> · <a href="https://www.paddle.com/legal/buyer-terms">Paddle buyer terms</a></p>
     </Details>
   </PageShell>

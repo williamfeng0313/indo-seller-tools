@@ -8,7 +8,7 @@ import config from "../firebase-web.json";
 function auth(){
  return getAuth(getApps()[0]??initializeApp(config));
 }
-type Pass={until:number,count:number};
+type Pass={live?:boolean,until:number,count:number};
 export type Usage={used:number,limit:number,pass?:Pass};
 export async function advisorRequest(payload:Record<string,string>){
  const client=auth();
@@ -99,9 +99,9 @@ function TopUp({email,id,pass,refresh,active}:{active:boolean,email:string,id:bo
    setStage("opening");
    try{
      const {status,data}=await advisorRequest({action:"checkout"});
-     if(status!==200||!data.token?.startsWith("test_")||!data.ref)throw Error();
+     if(status!==200||!!data.live!==!!pass.live||!data.token?.startsWith(pass.live?"live_":"test_")||!data.ref)throw Error();
      const {initializePaddle}=await import("@paddle/paddle-js");
-     const paddle=await initializePaddle({environment:"sandbox",token:data.token,eventCallback:event=>{
+     const paddle=await initializePaddle({environment:pass.live?"production":"sandbox",token:data.token,eventCallback:event=>{
        if(event.name==="checkout.completed")setStage("waiting");
        if(event.name==="checkout.closed")setStage(old=>old==="opening"?"ready":old);
        if(event.name==="checkout.error")setStage("error");
@@ -115,13 +115,13 @@ function TopUp({email,id,pass,refresh,active}:{active:boolean,email:string,id:bo
  }
  const expiry=pass.until?new Date(pass.until).toLocaleString(id?"id-ID":"en-US",{timeZone:"Asia/Jakarta"}):"";
  return <section className="mt-4 rounded-xl bg-emerald-950 p-5 text-white">
-   <p className="text-xs font-semibold text-amber-200">{t("PADDLE TEST · No real charge","UJI PADDLE · Tanpa biaya nyata")}</p>
+   <p className="text-xs font-semibold text-amber-200">{pass.live?t("One-time payment via Paddle","Pembayaran satu kali via Paddle"):t("PADDLE TEST · No real charge","UJI PADDLE · Tanpa biaya nyata")}</p>
    <h2 className="mt-2 text-xl font-bold">IndoSeller Pro · US$9.99 / {t("30 days","30 hari")}</h2>
    <p className="mt-1 text-emerald-50">{t("Compare 100 SKUs, spot losses, export CSV reports and get 50 AI tips a day. Each purchase adds 30 days to your remaining time. No automatic renewal.","Bandingkan 100 SKU, temukan kerugian, ekspor laporan CSV dan dapatkan 50 saran AI per hari. Setiap pembelian menambah 30 hari ke sisa masa aktif. Tanpa perpanjangan otomatis.")}</p>
    {active && pass.until>0&&<BatchProfit id={id}/>}
-   {expiry&&<p className="mt-3 font-bold">{t("Test pass ends","Masa uji berakhir")} {expiry} WIB</p>}
+   {expiry&&<p className="mt-3 font-bold">{pass.live?t("Access ends","Akses berakhir"):t("Test pass ends","Masa uji berakhir")} {expiry} WIB</p>}
    <div className="mt-4 flex flex-wrap items-center gap-4">
-    <button className="rounded-lg bg-white px-4 py-3 font-semibold text-emerald-950 disabled:opacity-60" disabled={stage==="opening"||stage==="waiting"||stage==="delay"} onClick={buy}>{stage==="opening"?"…":t("Test a 30-day purchase","Uji pembelian 30 hari")}</button>
+    <button className="rounded-lg bg-white px-4 py-3 font-semibold text-emerald-950 disabled:opacity-60" disabled={stage==="opening"||stage==="waiting"||stage==="delay"} onClick={buy}>{stage==="opening"?"…":pass.live?t("Buy 30 days · US$9.99","Beli 30 hari · US$9.99"):t("Test a 30-day purchase","Uji pembelian 30 hari")}</button>
     <button className="underline" onClick={refresh}>{t("Refresh membership","Periksa keanggotaan")}</button>
    </div>
    <p role="status" className="mt-2">{stage==="waiting"?t("Confirming payment…","Memeriksa pembayaran…"):stage==="delay"?t("Confirmation is delayed. Refresh your membership before trying again.","Konfirmasi tertunda. Periksa keanggotaan sebelum mencoba lagi."):stage==="error"?t("Checkout unavailable. Refresh and try again.","Pembayaran tidak tersedia. Muat ulang dan coba lagi."):""}</p>

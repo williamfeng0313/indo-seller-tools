@@ -30,12 +30,12 @@ export default function Pricing(){
           <li>Export results as CSV</li>
           <li>50 AI tips per day in English or Indonesian</li>
         </ul>
-        <p className="rounded-xl bg-white/10 p-3 text-sm">Preview only. Public purchases are not open. Test checkout does not charge you.</p>
+        <p className="rounded-xl bg-white/10 p-3 text-sm"><Link href="/tools/ai-seller-advisor#account">Sign in to check availability and buy a pass →</Link></p>
       </section>
     </div>
     <Details>
       <h2>How access works</h2>
-      <p>When sales open, sign in with a verified email before checkout. Paddle will show the final total, including applicable taxes, before payment. After payment confirmation, Pro tools appear in your <Link href="/tools/ai-seller-advisor#account">Advisor account</Link>. Nothing is shipped.</p>
+      <p>Sign in with a verified email before checkout. Paddle will show the final total, including applicable taxes, before payment. After payment confirmation, Pro tools appear in your <Link href="/tools/ai-seller-advisor#account">Advisor account</Link>. Nothing is shipped.</p>
       <p>Each purchase adds 30 days to your remaining time. If your pass has expired, a new pass starts at payment confirmation. When access ends, your account returns to the free plan. Daily AI allowances reset at 07:00 WIB. Cached tips count toward the daily limit.</p>
       <h2>What if I change my mind?</h2>
       <p>You can request a refund within 14 days of each purchase. Read the <Link href="/refund-policy">refund policy</Link>, <Link href="/terms">terms of service</Link> and <Link href="/privacy-policy">privacy policy</Link>.</p>
