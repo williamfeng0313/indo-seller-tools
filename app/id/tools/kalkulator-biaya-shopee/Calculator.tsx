@@ -156,6 +156,11 @@ export default function Calculator() {
       <FAQSection
         faqs={[
           {
+            question: "Apakah biaya admin lebih rendah selalu membuat laba lebih besar?",
+            answer:
+              "Belum tentu. Misalnya, harga jual Rp100.000 dan total modal, subsidi ongkir, kemasan serta iklan Rp65.500. Dengan biaya platform 8% tanpa komisi afiliasi, laba per pesanan Rp26.500. Jika biaya platform 5% ditambah komisi afiliasi 10%, laba tinggal Rp19.500. Selisihnya Rp7.000 per pesanan. Simulasi ini memakai harga jual penuh sebagai dasar semua persentase. Cek tarif dan dasar perhitungan pada laporan pencairan toko Anda.",
+          },
+          {
             question: "Apa itu biaya admin Shopee?",
             answer:
               "Biaya admin Shopee adalah biaya atau fee yang dikenakan kepada seller saat produk terjual. Besarnya biaya bisa berbeda tergantung kategori produk, program marketplace, promo, dan kebijakan Shopee yang berlaku.",
@@ -177,6 +182,7 @@ export default function Calculator() {
           },
         ]}
       />
+    <p lang="id" className="max-w-4xl mx-auto my-8"><a className="underline" href="/tools/marketplace-fee-comparison#profit-example">Bandingkan laba Shopee dan TikTok Shop dengan contoh perhitungan dalam bahasa Inggris.</a></p>
     <p lang="id" className="max-w-4xl mx-auto my-8">Sudah tahu laba per pesanan? <a className="underline" href="/id/tools/kalkulator-roas-shopee">Hitung batas biaya iklan Shopee agar tetap untung.</a></p>
     </CalculatorLayout>
   );

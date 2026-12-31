@@ -122,7 +122,7 @@ export default function Comparison() {
         <header className="mt-8 max-w-3xl">
           <p className="text-sm font-semibold text-gray-500">Side-by-side scenario</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-            Marketplace Fee Comparison
+            Compare marketplace fees and profit per order in Indonesia
           </h1>
           <p className="mt-4 text-base leading-7 text-gray-600 sm:text-lg">
             Compare estimated profit per order across Shopee, TikTok Shop,
@@ -261,6 +261,38 @@ export default function Comparison() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="profit-example" className="mt-10 rounded-2xl border border-gray-200 p-5 sm:p-7">
+          <h2 id="profit-example" className="text-xl font-bold">Does a lower platform fee always mean more profit?</h2>
+          <p className="mt-3 text-sm leading-7 text-gray-700">
+            No. Affiliate commissions can outweigh a lower fee. When comparing Shopee and TikTok Shop,
+            use the same product and check the deductions on each settlement statement.
+          </p>
+          <p className="mt-3 text-sm leading-7 text-gray-700">
+            In this fixed example, a Rp100,000 sale costs Rp50,000 for the product, Rp8,000 for the
+            seller’s share of shipping, Rp2,500 for packaging and Rp5,000 for ads. That leaves Rp34,500 before fees.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl bg-gray-50 p-4">
+              <h3 className="font-semibold">A · 8% platform fee, no affiliate</h3>
+              <p>Rp34,500 − Rp8,000 = <strong>Rp26,500</strong></p>
+              <p className="text-sm">26.5% margin</p>
+            </div>
+            <div className="rounded-xl bg-gray-50 p-4">
+              <h3 className="font-semibold">B · 5% platform fee, 10% affiliate</h3>
+              <p>Rp34,500 − Rp15,000 = <strong>Rp19,500</strong></p>
+              <p className="text-sm">19.5% margin</p>
+            </div>
+          </div>
+          <p className="mt-4 text-sm leading-7 text-gray-700">
+            B leaves Rp7,000 less per order. Try reducing B’s affiliate rate to 3% in the calculator above
+            to match A. These illustrative rates apply to the full selling price. Check your own fee bases,
+            refunds and other deductions before setting prices.
+          </p>
+          <Link className="mt-3 inline-block text-sm font-semibold underline" lang="id" href="/id/tools/kalkulator-biaya-shopee">
+            Hitung biaya Shopee dalam bahasa Indonesia →
+          </Link>
         </section>
 
         <section
