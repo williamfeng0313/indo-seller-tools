@@ -23,13 +23,13 @@ const totalCost =
   packagingCost +
   liveHostCost;
 
-const profit = discountedPrice - totalCost;
+const beforeFees = discountedPrice - totalCost;
 
 
 
-const margin =
+const share =
   discountedPrice > 0
-    ? ((profit / discountedPrice) * 100).toFixed(1)
+    ? ((beforeFees / discountedPrice) * 100).toFixed(1)
     : 0;
 
 
@@ -48,7 +48,7 @@ const margin =
       
       <ToolHero
         title="Shopee Discount Calculator"
-        description="Estimate the final price and profit after a seller-funded discount and the costs you enter."
+        description="See how much remains after a seller-funded discount and the costs you enter, before platform fees."
       />
 
 
@@ -146,8 +146,11 @@ const margin =
         <div className="border rounded-2xl p-8 bg-black text-white">
 
           <h2 className="text-2xl font-semibold mb-8">
-            Profit Results
+            Before platform fees
           </h2>
+          <p className="mb-6 text-gray-200">
+            Platform fees, affiliate commissions and ads are excluded. Deduct any applicable charges once to estimate your profit.
+          </p>
 
           <div className="space-y-6">
 
@@ -163,7 +166,7 @@ const margin =
               ">
               
           
-              Rp {discountedPrice}
+              Rp {discountedPrice.toLocaleString("id-ID")}
              </h3>
             </div>
             
@@ -172,7 +175,7 @@ const margin =
             
             <div>
               <p className="text-gray-400">
-                Net Profit
+                Amount left before platform fees
               </p>
 
               <h3 className="
@@ -180,7 +183,7 @@ const margin =
               md:text-4xl
               font-bold
               ">
-                Rp {profit}
+                Rp {beforeFees.toLocaleString("id-ID")}
               </h3>
             </div>
 
@@ -188,7 +191,7 @@ const margin =
            
              <div>
                <p className="text-gray-400">
-                 Profit Margin
+                 Share of discounted price left before fees
                </p>
 
                <h3 className="
@@ -196,7 +199,7 @@ const margin =
                md:text-4xl
                font-bold
                ">
-                 {margin}%
+                 {discountedPrice > 0 ? `${share}%` : "—"}
                </h3>
              </div>
 
@@ -211,18 +214,22 @@ const margin =
       <section className="max-w-4xl mx-auto mt-24">
 
         <h2 className="text-3xl font-bold">
-        How Shopee Discounts Affect Profit
+        How much is left after a 20% Shopee discount?
         </h2>
-
         <p className="mt-6 text-gray-700 leading-8">
-        
-        Shopee sellers in Indonesia often use discounts to increase conversions and sales volume.
-
-        However, excessive discounts can reduce profit margins significantly if shipping costs and
-        operational expenses are not calculated carefully.
-
+          A 20% seller discount on Rp100.000 brings the price to Rp80.000.
+          With Rp50.000 for the product, Rp6.000 for shipping, Rp2.000 for
+          packaging and Rp2.000 for the host, you have Rp20.000 left before
+          platform fees. That is 25% of the discounted price.
         </p>
-
+        <p className="mt-4 text-gray-700 leading-8">
+          If the platform charged 10% of Rp80.000, you would deduct Rp8.000,
+          leaving Rp12.000 before other expenses. This rate is only an example.
+          Check your actual deductions on the order statement or{" "}
+          <Link className="underline" href="/blog/shopee-discount-limit">
+            calculate your maximum discount for a target profit
+          </Link>.
+        </p>
       </section>
 
       {/* FAQ */}

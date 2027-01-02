@@ -4,9 +4,9 @@ export const metadata = {
   alternates: {
     canonical: "https://indosellertools.com/tools/shopee-discount-calculator",
   },
-  title: "Shopee Discount Calculator Indonesia",
+  title: "Shopee Discount Calculator Indonesia | Price Before Fees",
   description:
-    "Calculate Shopee discounts, final selling prices and profit margins instantly.",
+    "Calculate the discounted price and amount left after product, shipping, packaging and host costs, before Shopee platform fees.",
 };
 
 export default function Page() {
